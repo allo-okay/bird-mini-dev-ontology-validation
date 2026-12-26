@@ -1,0 +1,28 @@
+{
+  "provider": "qwen",
+  "model": "qwen4-max",
+  "model_id": "qwen4-max",
+  "mode": "two-hop",
+  "options": {
+    "temperature": 0,
+    "max_tokens": 2048,
+    "enable_thinking": false
+  },
+  "evidence": true,
+  "answer_policy": "accept one SQL code block or bare SQL; reject multiple blocks and non-SQL text",
+  "source": {
+    "repository": "https://huggingface.co/datasets/birdsql/bird_mini_dev",
+    "revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+    "dialect": "postgresql",
+    "release": "Mini-Dev 1024",
+    "license": "CC-BY-SA-4.0",
+    "files": {
+      "README.md": "ca606afa71af7ed78b6cb72dccb9108d28ff8e3eaefc521cec044337b5e2d639",
+      "data/manifest.json": "66ddb0e39e4ee6a443abff8e8f915674ec1602a36e9f1c763f4750414bcf4611",
+      "data/mini_dev_postgresql.jsonl": "ff8b561724d8e643bc906434e9e612cc43a782a385764f1c288ffe82c73cbc2c",
+      "baseline_inference/schemas/postgresql.json": "32b57c6e29601c6b6da629f38472c63b057279a14c4bb2678a20d4663a1d0799"
+    }
+  },
+  "retrieval_sha256": "8895cd179e3334e863f943d6e5661662afd0fa7974098a8bcea9ef8269eddf0d",
+  "prompts_sha256": "fdb1e6f4b3088b58c8d3dfc0df52c27ce407d89c216dcca2659a39e360175f79"
+}
