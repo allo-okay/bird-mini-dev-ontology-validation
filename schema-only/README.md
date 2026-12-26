@@ -15,21 +15,6 @@ Responses with multiple code blocks, invalid SQL, or truncated generations were 
 as nulls and counted as incorrect (4 of 500).
 The benchmark does not isolate the effect of graph traversal or expert modeling.
 
-## Reproduce the score
+## Reproduction
 
-1. Restore the consolidated PostgreSQL dump (SHA-256 in [metrics](metrics.json)).
-   Configure the [official evaluator](https://github.com/bird-bench/mini_dev/blob/1c49a375e76c471e218564da3f4617513d33e371/evaluation/evaluation_ex.py) to use that read-only connection.
-2. Read the pinned PostgreSQL JSONL in question ID order, 0 through 499.
-   Write each reference as SQL, tab, db_id, newline to gold.sql.
-3. Run the command below from the evaluator directory, using absolute paths
-   for the downloaded annotations, predictions, gold file and a new log.
-
-```sh
-python evaluation_ex.py --sql_dialect PostgreSQL --num_cpus 2 --meta_time_out 30 \
-  --predicted_sql_path predict.json --ground_truth_path gold.sql --db_root_path . \
-  --diff_json_path mini_dev_postgresql.jsonl --output_log_path replay.txt
-```
-
-[Predictions](predict.json) are in upstream order. We changed only the PostgreSQL connection
-in the pinned scorer. Configuration and input fingerprints are in [config.json](config.json).
-Token totals and latency measure generation, excluding retrieval and scoring.
+See the [standalone runner instructions](../runner/README.md) for prompt fingerprint verification, prediction generation, and official EX replay.

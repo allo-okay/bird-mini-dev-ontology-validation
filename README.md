@@ -1,6 +1,6 @@
 # BIRD Mini-Dev Qwen4-Max semantic retrieval comparison
 
-This repository publishes two paired, full-set BIRD Mini-Dev PostgreSQL execution runs using Qwen4-Max:
+This repository publishes paired, full-set BIRD Mini-Dev PostgreSQL execution runs using Qwen4-Max:
 
 | Condition | Execution accuracy (EX) | Accepted SQL | Input tokens | Output tokens | p50 latency | p95 latency |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -17,10 +17,8 @@ Each condition directory contains:
 - `config.json`: model settings and input/retrieval fingerprints. It contains no API credential.
 - `metrics.json`: execution score, token totals, latency percentiles, and database/dataset fingerprints.
 - `eval_ex.txt`: output from the pinned upstream evaluator.
-- `README.md`: method and replay instructions.
+- `README.md`: condition-specific method and result.
 
-## Reproduction
+The [standalone runner](runner/README.md) documents prompt reconstruction, generation, and score replay. It includes only validation harness code from this project, not source from the private Foundation, Semantic, Platform, or Agent repositories. The frozen [two-hop retrieval input](retrieval/two-hop.json) contains only the candidate table and column names that were passed to Qwen; it excludes gold-column annotations.
 
-The validation source and commands are maintained in [spatial-data-intelligent-validation](https://github.com/allo-okay/spatial-data-intelligent-validation). To reproduce generation, configure a Qwen API key in `QWEN_API_KEY` or a local ignored key file, then run the commands documented by the validation project. Never commit API keys. Re-scoring requires the pinned BIRD Mini-Dev PostgreSQL snapshot and the evaluator revision recorded in each `metrics.json`.
-
-BIRD Mini-Dev source: [birdsql/bird_mini_dev](https://huggingface.co/datasets/birdsql/bird_mini_dev). The predictions and scores are benchmark-derived outputs; consult the dataset's license and terms before redistribution or reuse.
+BIRD Mini-Dev source: [birdsql/bird_mini_dev](https://huggingface.co/datasets/birdsql/bird_mini_dev) (CC BY-SA 4.0). The predictions and scores are benchmark-derived outputs; consult the dataset's license and terms before redistribution or reuse.
