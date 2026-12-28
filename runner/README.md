@@ -2,6 +2,8 @@
 
 This directory contains the BIRD generation and scoring harness used for the published Qwen4-Max results. It is limited to validation code. It does not include source from the private Foundation, Semantic, Platform, or Agent repositories. `retrieval/two-hop.json` stores the frozen model-visible table and column candidates for the two-hop condition; expected/gold columns are omitted.
 
+The `bird-public-validation` package in this directory provides reusable, pinned PostgreSQL Mini-Dev fetching, checksum verification, annotation reading, source-description parsing, and PostgreSQL schema parsing. Private service installation and database provisioning remain in the Docker validation project.
+
 ## Inputs
 
 Download the PostgreSQL question set and schema from the exact Hugging Face revision recorded in each result's `config.json`:

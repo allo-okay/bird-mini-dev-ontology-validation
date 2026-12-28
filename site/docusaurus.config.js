@@ -18,7 +18,7 @@ module.exports = {
     theme: {customCss: require.resolve('./src/site.css')},
   }]],
   themeConfig: {
-    colorMode: {defaultMode: 'dark', disableSwitch: true},
+    colorMode: {defaultMode: 'light', disableSwitch: false, respectPrefersColorScheme: false},
     navbar: {
       title: 'BIRD Mini-Dev',
       items: [
