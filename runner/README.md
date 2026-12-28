@@ -17,7 +17,7 @@ Install the small runner dependencies:
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -r runner/requirements.txt
+python -m pip install -r runner/requirements.lock
 ```
 
 The `BIRD_DRY_RUN=1` mode builds prompts without making API calls. For these inputs it prints the same prompt fingerprint recorded in each published `config.json`:
@@ -56,3 +56,5 @@ python runner/score.py --predictions two-hop/predict.json --dataset-jsonl data/m
 Replace `two-hop/predict.json` with `schema-only/predict.json` to score the baseline. A scorer run can differ by one result if a query lands on the official 30-second timeout boundary; the published `eval_ex.txt` files are the outputs used for the reported scores.
 
 The original source repository is private. This standalone directory is the public validation implementation needed to inspect prompt construction, regenerate predictions, and replay BIRD EX without exposing product source code.
+
+The [retrieval report](../retrieval/README.md) explains how to replay the separate table and column metrics from frozen candidates.

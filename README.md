@@ -21,4 +21,6 @@ Each condition directory contains:
 
 The [standalone runner](runner/README.md) documents prompt reconstruction, generation, and score replay. It includes only validation harness code from this project, not source from the private Foundation, Semantic, Platform, or Agent repositories. The frozen [two-hop retrieval input](retrieval/two-hop.json) contains only the candidate table and column names that were passed to Qwen; it excludes gold-column annotations.
 
+The [retrieval report](retrieval/README.md) compares all five graph conditions and includes a replay command for table and column metrics on all 500 questions.
+
 BIRD Mini-Dev source: [birdsql/bird_mini_dev](https://huggingface.co/datasets/birdsql/bird_mini_dev) (CC BY-SA 4.0). The predictions and scores are benchmark-derived outputs; consult the dataset's license and terms before redistribution or reuse.
