@@ -76,7 +76,7 @@ export default function Home() {
           <img src={artwork} alt="" fetchPriority="high" width="1800" height="1013" />
           <div className="hero-copy">
             <p className="eyebrow">BIRD MINI-DEV / POSTGRESQL</p>
-            <h1>Measuring ontology retrieval</h1>
+            <h1><span>Measuring</span><span>ontology retrieval</span></h1>
             <p>From finding the right tables and columns to executing the right SQL. A paired benchmark on 500 questions.</p>
             <div className="hero-actions">
               <a className="cta" href="#retrieval">Explore results <span aria-hidden="true">↓</span></a>

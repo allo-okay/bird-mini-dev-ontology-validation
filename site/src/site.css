@@ -28,9 +28,10 @@
 .hero-panel {position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--rule); min-height: 520px; display: grid; align-items: center; border-radius: 20px; background: #07151f;}
 .hero-panel > img {position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;}
 .hero-panel::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #07131dee 4%, #07131dc2 37%, transparent 80%);}
-.hero-copy {max-width: 650px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
+.hero-copy {max-width: 850px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
 .eyebrow {color: var(--accent); font: .75rem/1.5 var(--ifm-font-family-monospace); letter-spacing: .13em; text-transform: uppercase;}
 .hero-copy h1, .chapter h2 {font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; line-height: 1.05; letter-spacing: -.045em;}
+.hero-copy h1 span {display: block; white-space: nowrap;}
 .hero-copy h1 {font-size: clamp(4.2rem, 7vw, 7.2rem); margin: 1rem 0 1.4rem;}
 .hero-copy > p:not(.eyebrow) {font-size: 1.16rem; line-height: 1.6; max-width: 30rem; color: #d9e7ed;}
 .hero-actions, .chart-controls, .chart-footer {display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;}
@@ -79,7 +80,7 @@
   .hero-panel > img {object-position: 64% center;}
   .hero-panel::after {background: linear-gradient(90deg, #07131dec, #07131daa 65%, #07131d44);}
   .hero-copy {padding: 2rem 1.25rem;}
-  .hero-copy h1 {font-size: clamp(3.4rem, 11vw, 5rem);}
+  .hero-copy h1 {font-size: clamp(2.7rem, 9vw, 4.2rem);}
   .chapter-heading {grid-template-columns: 1fr;}
   .chart-row {grid-template-columns: 6rem minmax(0,1fr) 3.8rem; gap: .55rem;}
   .metric-strip div {padding: 1.1rem .6rem;}
