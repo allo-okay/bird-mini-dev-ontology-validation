@@ -2,7 +2,6 @@
 @import '@fontsource/poppins/latin-400.css';
 @import '@fontsource/poppins/latin-600.css';
 @import '@fontsource/poppins/latin-700.css';
-@import '@fontsource/instrument-serif/400.css';
 @import '@fontsource/source-code-pro/latin-400.css';
 @import '@fontsource/source-code-pro/latin-600.css';
 
@@ -31,7 +30,7 @@
 .hero-panel::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #07131dee 4%, #07131dc2 37%, transparent 80%);}
 .hero-copy {max-width: 650px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
 .eyebrow {color: var(--accent); font: .75rem/1.5 var(--ifm-font-family-monospace); letter-spacing: .13em; text-transform: uppercase;}
-.hero-copy h1, .chapter h2 {font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: .95; letter-spacing: -.02em;}
+.hero-copy h1, .chapter h2 {font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; line-height: 1.05; letter-spacing: -.045em;}
 .hero-copy h1 {font-size: clamp(4.2rem, 7vw, 7.2rem); margin: 1rem 0 1.4rem;}
 .hero-copy > p:not(.eyebrow) {font-size: 1.16rem; line-height: 1.6; max-width: 30rem; color: #d9e7ed;}
 .hero-actions, .chart-controls, .chart-footer {display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;}
