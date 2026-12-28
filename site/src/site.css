@@ -5,9 +5,21 @@
 @import '@fontsource/source-code-pro/latin-400.css';
 @import '@fontsource/source-code-pro/latin-600.css';
 
-[data-theme='dark'] {
+:root {
   --ifm-font-family-base: 'Poppins', system-ui, sans-serif;
   --ifm-font-family-monospace: 'Source Code Pro', monospace;
+  --rule: #d7e1df;
+  --muted: #52666b;
+  --accent: #0b806c;
+  --orange: #a45112;
+  --result-surface: #f6faf9;
+  --control-surface: #edf5f2;
+  --control-border: #aebfba;
+  --bar-track: #dce8e5;
+  --on-accent: #fff;
+  --accent-hover: #086b5a;
+}
+[data-theme='dark'] {
   --ifm-background-color: #08141c;
   --ifm-background-surface-color: #0f2029;
   --ifm-navbar-background-color: #08141c;
@@ -20,26 +32,33 @@
   --muted: #b2c4ca;
   --accent: #8ef3d9;
   --orange: #ffc080;
+  --result-surface: #0e2029;
+  --control-surface: #0f2731;
+  --control-border: #42626b;
+  --bar-track: #263c45;
+  --on-accent: #081a21;
+  --accent-hover: #b6ffeb;
 }
 .navbar__brand {letter-spacing: -.025em;}
 .navbar__link {font-size: .9rem;}
 .footer {border-top: 1px solid var(--rule); font-size: .82rem; color: var(--muted);}
 .benchmark {width: min(1240px, 92vw); margin: 2rem auto 5rem;}
-.hero-panel {position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--rule); min-height: 520px; display: grid; align-items: center; border-radius: 20px; background: #07151f;}
+.hero-panel {position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--rule); min-height: 520px; display: grid; align-items: center; border-radius: 20px; background: #e9f1ed;}
 .hero-panel > img {position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;}
-.hero-panel::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #07131dee 4%, #07131dc2 37%, transparent 80%);}
-.hero-copy {max-width: 850px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
+.hero-dark-art {display: none;}
+.hero-panel::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #f1f5f1 4%, #f1f5f1e0 39%, transparent 80%);}
+.hero-copy {min-width: 0; max-width: 850px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
 .eyebrow {color: var(--accent); font: .75rem/1.5 var(--ifm-font-family-monospace); letter-spacing: .13em; text-transform: uppercase;}
 .hero-copy h1, .chapter h2 {font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; line-height: 1.05; letter-spacing: -.045em;}
 .hero-copy h1 span {display: block; white-space: nowrap;}
-.hero-copy h1 {font-size: clamp(4.2rem, 7vw, 7.2rem); margin: 1rem 0 1.4rem;}
-.hero-copy > p:not(.eyebrow) {font-size: 1.16rem; line-height: 1.6; max-width: 30rem; color: #d9e7ed;}
+.hero-copy h1 {font-size: clamp(2.8rem, 5.6vw, 5rem); margin: 1rem 0 1.4rem;}
+.hero-copy > p:not(.eyebrow) {font-size: 1.16rem; line-height: 1.6; max-width: 30rem; color: #344b50;}
 .hero-actions, .chart-controls, .chart-footer {display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;}
 .hero-actions {margin-top: 2rem;}
 .cta, .secondary {font-weight: 600; display: inline-flex; border-radius: 5px; padding: .72rem .95rem;}
-.cta {background: var(--accent); color: #081a21; gap: .8rem;}
-.cta:hover {background: #b6ffeb; color: #081a21; text-decoration: none;}
-.secondary {color: #f5f0e7; border: 1px solid #66848c;}
+.cta {background: var(--accent); color: var(--on-accent); gap: .8rem;}
+.cta:hover {background: var(--accent-hover); color: var(--on-accent); text-decoration: none;}
+.secondary {color: #193238; border: 1px solid #879b9d;}
 .metric-strip {display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); margin: 0;}
 .metric-strip div {padding: 1.7rem clamp(1rem, 4vw, 3rem);}
 .metric-strip div + div {border-left: 1px solid var(--rule);}
@@ -50,37 +69,44 @@
 .chapter-heading {display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 1.5rem;}
 .chapter-heading h2 {font-size: clamp(2.8rem, 5vw, 5rem); margin: 0;}
 .chapter-heading > p {color: var(--muted); margin-bottom: .2rem; max-width: 32rem;}
-.chart-panel {padding: clamp(1rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: 14px; background: #0e2029;}
+.chart-panel {padding: clamp(1rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: 14px; background: var(--result-surface);}
 .chart-controls {justify-content: space-between;}
-.segment {display: inline-flex; padding: .22rem; border: 1px solid #42626b; border-radius: 7px; gap: .22rem;}
-.segment button, .metric-select select {font: inherit; color: var(--ifm-font-color-base); background: #0f2731; border-radius: 4px; padding: .45rem .85rem;}
+.segment {display: inline-flex; padding: .22rem; border: 1px solid var(--control-border); border-radius: 7px; gap: .22rem;}
+.segment button, .metric-select select {font: inherit; color: var(--ifm-font-color-base); background: var(--control-surface); border-radius: 4px; padding: .45rem .85rem;}
 .segment button {cursor: pointer; border: 0;}
-.segment button[aria-pressed='true'] {color: #081a21; background: var(--accent); font-weight: 600;}
+.segment button[aria-pressed='true'] {color: var(--on-accent); background: var(--accent); font-weight: 600;}
 .metric-select {display: flex; gap: .6rem; align-items: center; color: var(--muted); font-size: .9rem;}
-.metric-select select {border: 1px solid #42626b; cursor: pointer;}
+.metric-select select {border: 1px solid var(--control-border); cursor: pointer;}
 .chart-caption {font-size: .92rem; margin: 1rem 0 1.4rem; color: var(--muted);}
 .bar-chart {display: grid; gap: .95rem;}
 .chart-row {display: grid; grid-template-columns: 8rem minmax(0,1fr) 5rem; gap: 1rem; align-items: center; font-size: .9rem;}
-.bar-track {height: .85rem; background: #263c45; border-radius: 2px; overflow: hidden;}
+.bar-track {height: .85rem; background: var(--bar-track); border-radius: 2px; overflow: hidden;}
 .bar-track > span {display: block; height: 100%; background: #70a9b6; transition: width .25s ease;}
 .highlight .bar-track > span {background: var(--accent);}
 .highlight output, .highlight > span:first-child {color: var(--accent);}
 .chart-row output {font-family: var(--ifm-font-family-monospace); text-align: right; color: var(--ifm-heading-color);}
 .chart-footer {border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1.7rem; justify-content: space-between; font-size: .9rem;}
-.execution-panel {display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-radius: 14px; background: #10232b;}
+.execution-panel {display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-radius: 14px; background: var(--result-surface);}
 .execution-panel > div {padding: clamp(1rem, 3vw, 2rem); display: grid;}
 .execution-panel > div + div {border-left: 1px solid var(--rule);}
 .execution-panel strong {font-size: clamp(1.7rem, 4vw, 3.65rem); letter-spacing: -.05em;}
 .execution-panel > div:last-child strong {color: var(--orange);}
 .execution-panel small, .execution-note {color: var(--muted);}
 .execution-note {margin: 1rem 0 0;}
+[data-theme='dark'] .hero-panel {background: #07151f;}
+[data-theme='dark'] .hero-light-art {display: none;}
+[data-theme='dark'] .hero-dark-art {display: block;}
+[data-theme='dark'] .hero-panel::after {background: linear-gradient(90deg, #07131dee 4%, #07131dc2 37%, transparent 80%);}
+[data-theme='dark'] .hero-copy > p:not(.eyebrow) {color: #d9e7ed;}
+[data-theme='dark'] .secondary {color: #f5f0e7; border-color: #66848c;}
 @media (max-width: 720px) {
   .benchmark {margin-top: 1rem;}
   .hero-panel {min-height: 490px;}
   .hero-panel > img {object-position: 64% center;}
-  .hero-panel::after {background: linear-gradient(90deg, #07131dec, #07131daa 65%, #07131d44);}
+  .hero-panel::after {background: linear-gradient(90deg, #f1f5f1ed, #f1f5f1ba 65%, #f1f5f144);}
+  [data-theme='dark'] .hero-panel::after {background: linear-gradient(90deg, #07131dec, #07131daa 65%, #07131d44);}
   .hero-copy {padding: 2rem 1.25rem;}
-  .hero-copy h1 {font-size: clamp(2.7rem, 9vw, 4.2rem);}
+  .hero-copy h1 {font-size: clamp(1.7rem, 8.8vw, 3.5rem);}
   .chapter-heading {grid-template-columns: 1fr;}
   .chart-row {grid-template-columns: 6rem minmax(0,1fr) 3.8rem; gap: .55rem;}
   .metric-strip div {padding: 1.1rem .6rem;}

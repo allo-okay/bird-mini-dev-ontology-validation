@@ -68,15 +68,17 @@ function RetrievalChart() {
 }
 
 export default function Home() {
-  const artwork = useBaseUrl('/img/retrieval-graph.jpg');
+  const darkArtwork = useBaseUrl('/img/retrieval-graph.jpg');
+  const lightArtwork = useBaseUrl('/img/retrieval-graph-light.svg');
   return (
     <Layout title="Ontology retrieval benchmark" description="Explore and reproduce table and column retrieval and text-to-SQL results on 500 BIRD Mini-Dev questions.">
       <main className="benchmark">
         <section className="hero-panel">
-          <img src={artwork} alt="" fetchPriority="high" width="1800" height="1013" />
+          <img className="hero-dark-art" src={darkArtwork} alt="" fetchPriority="high" width="1800" height="1013" />
+          <img className="hero-light-art" src={lightArtwork} alt="" fetchPriority="high" width="1800" height="1013" />
           <div className="hero-copy">
             <p className="eyebrow">BIRD MINI-DEV / POSTGRESQL</p>
-            <h1><span>Measuring</span><span>ontology retrieval</span></h1>
+            <h1><span>Measuring</span>{' '}<span>ontology retrieval</span></h1>
             <p>From finding the right tables and columns to executing the right SQL. A paired benchmark on 500 questions.</p>
             <div className="hero-actions">
               <a className="cta" href="#retrieval">Explore results <span aria-hidden="true">↓</span></a>

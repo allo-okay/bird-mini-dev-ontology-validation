@@ -1,0 +1,28 @@
+<!-- Copyright (c) 2026 Freedo Tech. All rights reserved. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1013" fill="none">
+<defs>
+<linearGradient id="plane" x1="760" y1="210" x2="1680" y2="920" gradientUnits="userSpaceOnUse"><stop stop-color="#d7efe9"/><stop offset="1" stop-color="#edf4f1"/></linearGradient>
+<linearGradient id="route" x1="880" y1="300" x2="1680" y2="610" gradientUnits="userSpaceOnUse"><stop stop-color="#147f72"/><stop offset="1" stop-color="#d77c27"/></linearGradient>
+<pattern id="mesh" width="74" height="42" patternUnits="userSpaceOnUse"><path d="m0 21 37-21 37 21-37 21L0 21Z" stroke="#9cbcb5" stroke-opacity=".38"/></pattern>
+<filter id="soft" x="640" y="70" width="1120" height="910" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="24"/></filter>
+</defs>
+<path d="m750 592 485-280 486 280-486 280-485-280Z" fill="url(#plane)"/>
+<path d="m750 592 485-280 486 280-486 280-485-280Z" fill="url(#mesh)"/>
+<ellipse cx="1300" cy="565" rx="315" ry="165" fill="#78c7b6" fill-opacity=".18" filter="url(#soft)"/>
+<g stroke="#9bb9b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+<path d="m865 657 157-87 177 72 184-116 157 63 183-102"/>
+<path d="m941 438 81 132m177-72 40 144m224-260 0 187m157-124 40 50m-516-215 95 218"/>
+<path d="m1022 570 77-195 139 123 145-213 157 302 197-100"/>
+<path d="m865 657 56-212m278 197 101 117m224-180 117 155m-459-345-66 181"/>
+</g>
+<g stroke="url(#route)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m865 657 157-87 177 72 184-116 157 63 183-102"/>
+<path d="m1022 570 77-195 139 123 145-213 157 302 197-100"/>
+</g>
+<g fill="#fff" stroke="#177f72" stroke-width="9">
+<circle cx="865" cy="657" r="17"/><circle cx="1022" cy="570" r="20"/><circle cx="1099" cy="375" r="16"/>
+<circle cx="1199" cy="642" r="19"/><circle cx="1238" cy="498" r="22"/><circle cx="1383" cy="285" r="18"/>
+<circle cx="1383" cy="526" r="20"/><circle cx="1540" cy="589" r="17"/><circle cx="1723" cy="487" r="17"/>
+</g>
+<circle cx="1540" cy="589" r="9" fill="#d77c27"/><circle cx="1723" cy="487" r="9" fill="#d77c27"/>
+</svg>
