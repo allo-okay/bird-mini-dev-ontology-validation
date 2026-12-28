@@ -1,12 +1,14 @@
 /* Copyright (c) 2026 Freedo Tech. All rights reserved. */
-@import '@fontsource/geist/400.css';
-@import '@fontsource/geist/600.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
 @import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/source-code-pro/latin-400.css';
+@import '@fontsource/source-code-pro/latin-600.css';
 
 [data-theme='dark'] {
-  --ifm-font-family-base: 'Geist', system-ui, sans-serif;
-  --ifm-font-family-monospace: 'IBM Plex Mono', monospace;
+  --ifm-font-family-base: 'Poppins', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'Source Code Pro', monospace;
   --ifm-background-color: #08141c;
   --ifm-background-surface-color: #0f2029;
   --ifm-navbar-background-color: #08141c;
