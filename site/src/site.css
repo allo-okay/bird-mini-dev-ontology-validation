@@ -1,0 +1,91 @@
+/* Copyright (c) 2026 Freedo Tech. All rights reserved. */
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/600.css';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+[data-theme='dark'] {
+  --ifm-font-family-base: 'Geist', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'IBM Plex Mono', monospace;
+  --ifm-background-color: #08141c;
+  --ifm-background-surface-color: #0f2029;
+  --ifm-navbar-background-color: #08141c;
+  --ifm-navbar-shadow: 0 1px 0 #263943;
+  --ifm-footer-background-color: #08141c;
+  --ifm-color-primary: #8ef3d9;
+  --ifm-heading-color: #f5f0e7;
+  --ifm-font-color-base: #dce5e7;
+  --rule: #28414b;
+  --muted: #b2c4ca;
+  --accent: #8ef3d9;
+  --orange: #ffc080;
+}
+.navbar__brand {letter-spacing: -.025em;}
+.navbar__link {font-size: .9rem;}
+.footer {border-top: 1px solid var(--rule); font-size: .82rem; color: var(--muted);}
+.benchmark {width: min(1240px, 92vw); margin: 2rem auto 5rem;}
+.hero-panel {position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--rule); min-height: 520px; display: grid; align-items: center; border-radius: 20px; background: #07151f;}
+.hero-panel > img {position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;}
+.hero-panel::after {content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #07131dee 4%, #07131dc2 37%, transparent 80%);}
+.hero-copy {max-width: 650px; padding: 4rem clamp(1.5rem, 6vw, 5.5rem);}
+.eyebrow {color: var(--accent); font: .75rem/1.5 var(--ifm-font-family-monospace); letter-spacing: .13em; text-transform: uppercase;}
+.hero-copy h1, .chapter h2 {font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: .95; letter-spacing: -.02em;}
+.hero-copy h1 {font-size: clamp(4.2rem, 7vw, 7.2rem); margin: 1rem 0 1.4rem;}
+.hero-copy > p:not(.eyebrow) {font-size: 1.16rem; line-height: 1.6; max-width: 30rem; color: #d9e7ed;}
+.hero-actions, .chart-controls, .chart-footer {display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;}
+.hero-actions {margin-top: 2rem;}
+.cta, .secondary {font-weight: 600; display: inline-flex; border-radius: 5px; padding: .72rem .95rem;}
+.cta {background: var(--accent); color: #081a21; gap: .8rem;}
+.cta:hover {background: #b6ffeb; color: #081a21; text-decoration: none;}
+.secondary {color: #f5f0e7; border: 1px solid #66848c;}
+.metric-strip {display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); margin: 0;}
+.metric-strip div {padding: 1.7rem clamp(1rem, 4vw, 3rem);}
+.metric-strip div + div {border-left: 1px solid var(--rule);}
+.metric-strip dt {font: .84rem/1.4 var(--ifm-font-family-monospace); color: var(--muted);}
+.metric-strip dd {font-size: clamp(1.85rem, 4vw, 3.8rem); letter-spacing: -.06em; line-height: 1.25; margin: 0; color: var(--ifm-heading-color);}
+.metric-strip dd span {font-size: .55em; margin-left: .12em; color: var(--accent);}
+.chapter {padding-top: clamp(3rem, 7vw, 6.5rem); scroll-margin-top: 1rem;}
+.chapter-heading {display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 1.5rem;}
+.chapter-heading h2 {font-size: clamp(2.8rem, 5vw, 5rem); margin: 0;}
+.chapter-heading > p {color: var(--muted); margin-bottom: .2rem; max-width: 32rem;}
+.chart-panel {padding: clamp(1rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: 14px; background: #0e2029;}
+.chart-controls {justify-content: space-between;}
+.segment {display: inline-flex; padding: .22rem; border: 1px solid #42626b; border-radius: 7px; gap: .22rem;}
+.segment button, .metric-select select {font: inherit; color: var(--ifm-font-color-base); background: #0f2731; border-radius: 4px; padding: .45rem .85rem;}
+.segment button {cursor: pointer; border: 0;}
+.segment button[aria-pressed='true'] {color: #081a21; background: var(--accent); font-weight: 600;}
+.metric-select {display: flex; gap: .6rem; align-items: center; color: var(--muted); font-size: .9rem;}
+.metric-select select {border: 1px solid #42626b; cursor: pointer;}
+.chart-caption {font-size: .92rem; margin: 1rem 0 1.4rem; color: var(--muted);}
+.bar-chart {display: grid; gap: .95rem;}
+.chart-row {display: grid; grid-template-columns: 8rem minmax(0,1fr) 5rem; gap: 1rem; align-items: center; font-size: .9rem;}
+.bar-track {height: .85rem; background: #263c45; border-radius: 2px; overflow: hidden;}
+.bar-track > span {display: block; height: 100%; background: #70a9b6; transition: width .25s ease;}
+.highlight .bar-track > span {background: var(--accent);}
+.highlight output, .highlight > span:first-child {color: var(--accent);}
+.chart-row output {font-family: var(--ifm-font-family-monospace); text-align: right; color: var(--ifm-heading-color);}
+.chart-footer {border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 1.7rem; justify-content: space-between; font-size: .9rem;}
+.execution-panel {display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule); border-radius: 14px; background: #10232b;}
+.execution-panel > div {padding: clamp(1rem, 3vw, 2rem); display: grid;}
+.execution-panel > div + div {border-left: 1px solid var(--rule);}
+.execution-panel strong {font-size: clamp(1.7rem, 4vw, 3.65rem); letter-spacing: -.05em;}
+.execution-panel > div:last-child strong {color: var(--orange);}
+.execution-panel small, .execution-note {color: var(--muted);}
+.execution-note {margin: 1rem 0 0;}
+@media (max-width: 720px) {
+  .benchmark {margin-top: 1rem;}
+  .hero-panel {min-height: 490px;}
+  .hero-panel > img {object-position: 64% center;}
+  .hero-panel::after {background: linear-gradient(90deg, #07131dec, #07131daa 65%, #07131d44);}
+  .hero-copy {padding: 2rem 1.25rem;}
+  .hero-copy h1 {font-size: clamp(3.4rem, 11vw, 5rem);}
+  .chapter-heading {grid-template-columns: 1fr;}
+  .chart-row {grid-template-columns: 6rem minmax(0,1fr) 3.8rem; gap: .55rem;}
+  .metric-strip div {padding: 1.1rem .6rem;}
+  .metric-strip dt {font-size: .68rem; min-height: 2.1rem;}
+  .execution-panel {grid-template-columns: 1fr;}
+  .execution-panel > div + div {border-left: 0; border-top: 1px solid var(--rule);}
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-track > span {transition: none;}
+}

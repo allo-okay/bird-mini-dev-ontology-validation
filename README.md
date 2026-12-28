@@ -1,5 +1,7 @@
 # BIRD Mini-Dev Qwen4-Max semantic retrieval comparison
 
+[Explore the interactive benchmark site](https://allo-okay.github.io/bird-mini-dev-ontology-validation/).
+
 This repository publishes paired, full-set BIRD Mini-Dev PostgreSQL execution runs using Qwen4-Max:
 
 | Condition | Execution accuracy (EX) | Accepted SQL | Input tokens | Output tokens | p50 latency | p95 latency |
