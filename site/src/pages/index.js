@@ -68,14 +68,11 @@ function RetrievalChart() {
 }
 
 export default function Home() {
-  const darkArtwork = useBaseUrl('/img/retrieval-graph.jpg');
-  const lightArtwork = useBaseUrl('/img/retrieval-graph-light.svg');
+  const artwork = useBaseUrl('/img/benchmark-flat.webp');
   return (
     <Layout title="Ontology retrieval benchmark" description="Explore and reproduce table and column retrieval and text-to-SQL results on 500 BIRD Mini-Dev questions.">
       <main className="benchmark">
         <section className="hero-panel">
-          <img className="hero-dark-art" src={darkArtwork} alt="" fetchPriority="high" width="1800" height="1013" />
-          <img className="hero-light-art" src={lightArtwork} alt="" fetchPriority="high" width="1800" height="1013" />
           <div className="hero-copy">
             <p className="eyebrow">BIRD MINI-DEV / POSTGRESQL</p>
             <h1><span>Measuring</span>{' '}<span>ontology retrieval</span></h1>
@@ -85,6 +82,7 @@ export default function Home() {
               <Link className="secondary" to="/docs/reproduce/">Reproduce the run ↗</Link>
             </div>
           </div>
+          <img className="hero-art" src={artwork} alt="" fetchPriority="high" width="1536" height="1024" />
         </section>
         <dl className="metric-strip">
           <div><dt>Questions scored</dt><dd>500</dd></div>

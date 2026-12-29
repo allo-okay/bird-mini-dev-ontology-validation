@@ -22,7 +22,7 @@ module.exports = {
     navbar: {
       title: 'BIRD Mini-Dev',
       items: [
-        {to: '/', label: 'Results', position: 'left'},
+        {to: '/', exact: true, label: 'Results', position: 'left'},
         {to: '/docs/method/', label: 'Method', position: 'left'},
         {to: '/docs/reproduce/', label: 'Reproduce', position: 'left'},
         {href: `https://github.com/${owner}/${repository}`, label: 'GitHub', position: 'right'},
