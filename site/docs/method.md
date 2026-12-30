@@ -8,6 +8,19 @@ slug: /method
 
 The published results cover 500 BIRD Mini-Dev PostgreSQL questions. Three measurements answer different questions and have different inputs.
 
+## Semantic layer definition and measured clauses
+
+The platform's validation definition describes a semantic/ontology layer that grounds probabilistic model reasoning in explicit domain entities, relationships, and governed data, enabling deterministic retrieval, validation, and downstream execution. The current BIRD measurements test parts of this definition separately.
+
+| Definition clause | Evidence here | Not measured here |
+| --- | --- | --- |
+| Ground model reasoning in entities and relationships | End-to-end result matches across model and query paths | Gold entity, property, and relationship-path resolution, hallucination rate, and attribution to retrieved Semantic context |
+| Deterministic retrieval | Table and column candidate recall, precision, and complete coverage across five expansion modes | Object-record and graph-neighborhood retrieval, freshness, and whether the model uses each returned candidate correctly |
+| Deterministic validation and downstream execution | SQL execution errors and row-set equality on a fixed PostgreSQL snapshot | Side-effecting action preconditions, idempotency, or downstream synchronization |
+| Governed data | Read-only PostgreSQL benchmark role and a separate synthetic Flood mock check | Per-caller authorization and access-scope enforcement on approved real bindings |
+
+Accordingly, 62.40% is an end-to-end execution result for this combined configuration. It is relevant to the definition's downstream execution clause, and it does not by itself validate the other clauses or isolate ontology contribution.
+
 ## Current full-stack execution
 
 The primary condition used Agent-generated SQL with Semantic discovery and binding metadata. Qwen4-Max ran with thinking enabled at temperature zero. BIRD evidence was supplied where present in the question set, covering 365 questions. The evaluator kept reference SQL and rows outside the model context and applied the pinned BIRD PostgreSQL EX scorer with a 30-second query timeout.
