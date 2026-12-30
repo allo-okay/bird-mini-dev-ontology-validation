@@ -6,20 +6,28 @@ slug: /method
 
 <!-- Copyright (c) 2026 Freedo Tech. All rights reserved. -->
 
-The benchmark covers the full BIRD Mini-Dev PostgreSQL split, with 500 natural-language questions across 11 databases.
+The published results cover 500 BIRD Mini-Dev PostgreSQL questions. Three measurements answer different questions and have different inputs.
 
-## Retrieval
+## Current full-stack execution
 
-The table experiment ran a dataset search for each question. The column experiment searched datasets and fields separately and kept the fields belonging to returned tables. The reference table and column names were derived from the upstream gold SQL and schema. The retrieval runs used neither a model nor an agent.
+The primary condition used Agent-generated SQL with Semantic discovery and binding metadata. Qwen4-Max ran with thinking enabled at temperature zero. BIRD evidence was supplied where present in the question set, covering 365 questions. The evaluator kept reference SQL and rows outside the model context and applied the pinned BIRD PostgreSQL EX scorer with a 30-second query timeout.
 
-- **Recall** measures the fraction of required candidates found.
-- **Precision** measures the fraction of returned candidates that were required.
-- **Complete coverage** measures the fraction of questions with every required candidate found.
+The primary run matched 310/500 questions. A Semantic fallback was attempted only when the Agent prediction failed validation or execution. Ten fallback predictions were accepted for official replay. Two matched reference rows and eight returned a different result. The combined score is **312/500, or 62.40%**.
 
-Baseline is the original search. Graph off uses the new implementation with expansion disabled. Its candidate metrics match the baseline. One hop, two hops, and shortest paths measure three expansion strategies. See the [complete results and snapshots](https://github.com/allo-okay/bird-mini-dev-ontology-validation/tree/main/retrieval).
+The result package contains question IDs and sanitized outcome classes. It omits question text, generated SQL, database rows, credentials, and platform source. `python runner/verify_published_run.py` verifies aggregate consistency and the included official evaluator output. This check validates the result package. It does not regenerate SQL or rerun the benchmark database.
 
-## SQL execution
+## Model-profile pilot
 
-Both conditions gave Qwen4-Max the full schema. One added frozen two-hop table and column hints. The pinned BIRD evaluator compared each prediction’s execution result against the reference on the same PostgreSQL snapshot. Rejected responses counted as incorrect. The observed 1.20 percentage point increase comes from one paired run.
+Before the full run, one evidence-bearing question per database was evaluated for each path and profile. On the Semantic-generated SQL path, qwen-plus matched 1/11 and executed 5/11. Qwen4-Max with thinking enabled matched 4/11 and executed 8/11. The question set, evidence, route, and evaluator were held fixed. The pilot includes only 11 questions and changes both model profile and reasoning configuration, so it is an initial signal rather than a full-set estimate.
 
-[Prediction files, token counts, and latency](https://github.com/allo-okay/bird-mini-dev-ontology-validation#readme)
+## Earlier SQL-path comparison
+
+An earlier question-only run used qwen-plus on the same 500 questions with evidence off. Agent-generated SQL matched 28/500. Semantic-generated SQL matched 90/500. This is a 12.4 percentage-point difference between end-to-end query paths. Their prompts, context, guards, and repair behavior differed. It does not isolate an ontology-only effect.
+
+## Model-free retrieval
+
+The retrieval study called Semantic directly, without an Agent or an LLM. Reference tables and columns were derived from upstream SQL. Baseline, graph-off, one-hop, two-hop, and shortest-path candidate sets were compared using per-question mean recall and precision and complete coverage. One-hop table recall increased from 79.75% to 90.42%, while table precision decreased from 48.19% to 43.87%. These retrieval results do not show whether an Agent can use the additional context correctly.
+
+## Attribution
+
+The 62.40% score includes the selected model profile, evidence, Agent planning, Semantic discovery, and fallback. A controlled comparison is needed to estimate the separate model-profile and end-to-end route differences. A further paired comparison must hold the model, route, and context budget fixed while changing schema-derived context to expert-reviewed relationships to estimate ontology contribution.

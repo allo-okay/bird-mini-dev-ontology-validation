@@ -1,20 +1,21 @@
-# Standalone BIRD validation runner
+# Published BIRD result and score runner
 
-This directory contains the BIRD generation and scoring harness used for the published Qwen4-Max results. It is limited to validation code. It does not include source from the private Foundation, Semantic, Platform, or Agent repositories. `retrieval/two-hop.json` stores the frozen model-visible table and column candidates for the two-hop condition; expected/gold columns are omitted.
+The current 62.40% result came from an Agent + Semantic run with Qwen4-Max, BIRD evidence, and Semantic fallback. This public repository includes sanitized question-level outcome categories and the official score outputs. It does not include generated SQL or the private service implementation.
 
-The `bird-public-validation` package in this directory provides reusable, pinned PostgreSQL Mini-Dev fetching, checksum verification, annotation reading, source-description parsing, and PostgreSQL schema parsing. Private service installation and database provisioning remain in the Docker validation project.
+## Verify the published run
 
-## Inputs
-
-Download the PostgreSQL question set and schema from the exact Hugging Face revision recorded in each result's `config.json`:
+From the repository root, run:
 
 ```sh
-mkdir -p data
-curl -L 'https://huggingface.co/datasets/birdsql/bird_mini_dev/resolve/5b256b5a9c17478f06ed6912612e9a14d17065c8/data/mini_dev_postgresql.jsonl' -o data/mini_dev_postgresql.jsonl
-curl -L 'https://huggingface.co/datasets/birdsql/bird_mini_dev/resolve/5b256b5a9c17478f06ed6912612e9a14d17065c8/baseline_inference/schemas/postgresql.json' -o data/postgresql-schema.json
+python runner/verify_published_run.py
+python -m unittest discover -s tests -p 'test_published_run.py'
 ```
 
-Install the small runner dependencies:
+The verifier checks all 500 question IDs, primary outcome totals, fallback eligibility, combined match count, and both pinned upstream EX outputs. It does not regenerate SQL or independently rerun SQL against the database.
+
+## Replay BIRD EX for another prediction file
+
+Install the runner dependencies:
 
 ```sh
 python -m venv .venv
@@ -22,29 +23,7 @@ python -m venv .venv
 python -m pip install -r runner/requirements.lock
 ```
 
-The `BIRD_DRY_RUN=1` mode builds prompts without making API calls. For these inputs it prints the same prompt fingerprint recorded in each published `config.json`:
-
-```sh
-BIRD_DRY_RUN=1 python runner/generate.py --dataset-jsonl data/mini_dev_postgresql.jsonl --schema-json data/postgresql-schema.json --condition schema-only --output /tmp/schema-only
-BIRD_DRY_RUN=1 python runner/generate.py --dataset-jsonl data/mini_dev_postgresql.jsonl --schema-json data/postgresql-schema.json --condition two-hop --retrieval-json retrieval/two-hop.json --output /tmp/two-hop
-```
-
-## Regenerate predictions
-
-Set `QWEN_API_KEY` through a secret manager or your shell environment. Do not put it in a command, file, or commit. Full runs use Qwen4-Max, temperature 0, thinking disabled, and a 2,048-token output limit. Each condition makes 500 API calls.
-
-```sh
-python runner/generate.py --dataset-jsonl data/mini_dev_postgresql.jsonl --schema-json data/postgresql-schema.json --condition schema-only --output /tmp/qwen-schema-only
-python runner/generate.py --dataset-jsonl data/mini_dev_postgresql.jsonl --schema-json data/postgresql-schema.json --condition two-hop --retrieval-json retrieval/two-hop.json --output /tmp/qwen-two-hop
-```
-
-The generation script accepts one SQL query as a bare response or a single SQL code block. Invalid, multiple, non-SQL, or truncated responses become `null`, which the evaluator counts as incorrect. `--limit N` is available for a small smoke run; only a full 500-question run writes the normal `predict.json` output.
-
-## Replay official execution accuracy
-
-The BIRD PostgreSQL database must be restored separately from the database image listed in the pinned [BIRD Mini-Dev README](https://huggingface.co/datasets/birdsql/bird_mini_dev/blob/5b256b5a9c17478f06ed6912612e9a14d17065c8/README.md). The scorer expects the database name `bird_mini_dev` and a read-only role. It fetches the official BIRD evaluator at the exact commit in `metrics.json`, verifies both source-file checksums, and uses the standard 30-second query timeout.
-
-Set the connection values in the environment (do not put passwords in command history):
+Download `mini_dev_postgresql.jsonl` from the pinned dataset revision recorded in `runner/dataset.lock.json`. Restore the BIRD PostgreSQL snapshot separately, and configure a read-only database role through the environment:
 
 ```sh
 export BIRD_PGHOST=127.0.0.1
@@ -52,11 +31,14 @@ export BIRD_PGPORT=5432
 export BIRD_PGUSER=bird_reader
 export BIRD_PGDATABASE=bird_mini_dev
 # Supply BIRD_PGPASSWORD from a secret manager or protected environment.
-python runner/score.py --predictions two-hop/predict.json --dataset-jsonl data/mini_dev_postgresql.jsonl --output-log /tmp/two-hop-ex.txt
+python runner/score.py \
+  --predictions /path/to/predict.json \
+  --dataset-jsonl data/mini_dev_postgresql.jsonl \
+  --output-log /tmp/bird-ex.txt
 ```
 
-Replace `two-hop/predict.json` with `schema-only/predict.json` to score the baseline. A scorer run can differ by one result if a query lands on the official 30-second timeout boundary; the published `eval_ex.txt` files are the outputs used for the reported scores.
+The scorer fetches the official evaluator at the exact revision recorded in `execution/evidence-enabled/summary.json`, verifies both source checksums, and uses the standard 30-second timeout. To independently replay the published 62.40% score, the corresponding generated predictions and database snapshot would also be required. They are not included in this sanitized publication package.
 
-The original source repository is private. This standalone directory is the public validation implementation needed to inspect prompt construction, regenerate predictions, and replay BIRD EX without exposing product source code.
+## Reproduce retrieval metrics
 
-The [retrieval report](../retrieval/README.md) explains how to replay the separate table and column metrics from frozen candidates.
+Follow the [retrieval report](../retrieval/README.md) to download the pinned questions and schema, install dependencies, and recompute the five model-free retrieval conditions from frozen candidate snapshots.

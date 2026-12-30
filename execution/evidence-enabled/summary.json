@@ -1,0 +1,43 @@
+{
+  "dataset": "BIRD Mini-Dev 2026 PostgreSQL",
+  "dataset_revision": "5b256b5a9c17478f06ed6912612e9a14d17065c8",
+  "questions": 500,
+  "evidence_available": 365,
+  "evidence_enabled": true,
+  "model_profile": {
+    "model": "qwen4-max",
+    "thinking": "enabled",
+    "temperature": 0,
+    "max_output_tokens": 8192
+  },
+  "primary": {
+    "path": "Agent-generated SQL with Semantic discovery and binding metadata",
+    "matched": 310,
+    "different_result": 165,
+    "execution_error": 25,
+    "ex_percent": 62.0,
+    "successful_executions": 475,
+    "model_calls": 1692,
+    "tool_calls": 2523,
+    "input_tokens": 12315607,
+    "output_tokens": 488416,
+    "latency_p50_s": 20.54,
+    "latency_p95_s": 45.58
+  },
+  "fallback": {
+    "path": "Semantic-generated SQL, only for primary validation or execution failures",
+    "attempted": 25,
+    "accepted_for_official_replay": 10,
+    "matched": 2,
+    "different_result": 8,
+    "unusable": 15,
+    "combined_matched": 312,
+    "combined_ex_percent": 62.4
+  },
+  "scorer": {
+    "name": "BIRD Mini-Dev PostgreSQL EX",
+    "revision": "1c49a375e76c471e218564da3f4617513d33e371",
+    "timeout_seconds": 30
+  },
+  "publication_scope": "Sanitized outcome counts only. Generated SQL and service implementation are not included."
+}

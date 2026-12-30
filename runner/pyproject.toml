@@ -5,7 +5,7 @@ name = "bird-public-validation"
 version = "0.1.0"
 description = "Portable BIRD Mini-Dev PostgreSQL input and schema utilities"
 requires-python = ">=3.11"
-dependencies = ["sqlglot==29.0.1"]
+dependencies = ["requests>=2.32,<3", "sqlglot==29.0.1"]
 
 [build-system]
 requires = ["hatchling"]

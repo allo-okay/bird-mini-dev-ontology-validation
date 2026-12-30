@@ -4,8 +4,7 @@ import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import baseline from '../../../schema-only/metrics.json';
-import twoHop from '../../../two-hop/metrics.json';
+import evidenceEnabled from '../../../execution/evidence-enabled/summary.json';
 
 const repo = 'https://github.com/allo-okay/bird-mini-dev-ontology-validation';
 const conditions = [
@@ -27,8 +26,8 @@ function RetrievalChart() {
   return (
     <section id="retrieval" className="chapter">
       <div className="chapter-heading">
-        <div><p className="eyebrow">01 / Retrieval</p><h2>What did the graph find?</h2></div>
-        <p>Five search conditions on the same 500 questions. Two hops found the most required candidates and lowered precision.</p>
+        <div><p className="eyebrow">02 / Retrieval</p><h2>What did the graph find?</h2></div>
+        <p>Five search conditions on the same 500 questions. More expansion found more required candidates and lowered precision.</p>
       </div>
       <div className="chart-panel">
         <div className="chart-controls">
@@ -50,7 +49,7 @@ function RetrievalChart() {
           {conditions.map(condition => {
             const value = condition[kind][metric];
             return (
-              <div key={condition.name} className={'chart-row' + (condition.name === 'Two hops' ? ' highlight' : '')}>
+              <div key={condition.name} className={'chart-row' + (condition.name === 'One hop' ? ' highlight' : '')}>
                 <span>{condition.name}</span>
                 <span className="bar-track" aria-hidden="true"><span style={{width: value + '%'}} /></span>
                 <output>{value.toFixed(2)}%</output>
@@ -69,39 +68,42 @@ function RetrievalChart() {
 
 export default function Home() {
   const artwork = useBaseUrl('/img/benchmark-flat.webp');
+  const primary = evidenceEnabled.primary;
+  const combined = evidenceEnabled.fallback;
   return (
-    <Layout title="Ontology retrieval benchmark" description="Explore and reproduce table and column retrieval and text-to-SQL results on 500 BIRD Mini-Dev questions.">
+    <Layout title="BIRD Mini-Dev Semantic Validation" description="Current Freedo Agent and Semantic validation on 500 BIRD Mini-Dev PostgreSQL questions.">
       <main className="benchmark">
         <section className="hero-panel">
           <div className="hero-copy">
             <p className="eyebrow">BIRD MINI-DEV / POSTGRESQL</p>
-            <h1><span>Measuring</span>{' '}<span>ontology retrieval</span></h1>
-            <p>From finding the right tables and columns to executing the right SQL. A paired benchmark on 500 questions.</p>
+            <h1><span>From semantic context</span>{' '}<span>to correct SQL</span></h1>
+            <p>Freedo Agent + Semantic scored {combined.combined_ex_percent.toFixed(2)}% ({combined.combined_matched}/500) with Qwen4-Max, BIRD evidence, and Semantic fallback.</p>
             <div className="hero-actions">
-              <a className="cta" href="#retrieval">Explore results <span aria-hidden="true">↓</span></a>
-              <Link className="secondary" to="/docs/reproduce/">Reproduce the run ↗</Link>
+              <a className="cta" href="#execution">See the current result <span aria-hidden="true">↓</span></a>
+              <Link className="secondary" to="/docs/reproduce/">Verify the published summary ↗</Link>
             </div>
           </div>
           <img className="hero-art" src={artwork} alt="" fetchPriority="high" width="1536" height="1024" />
         </section>
         <dl className="metric-strip">
-          <div><dt>Questions scored</dt><dd>500</dd></div>
-          <div><dt>Two-hop table recall</dt><dd>91.85<span>%</span></dd></div>
-          <div><dt>Two-hop SQL accuracy</dt><dd>{twoHop.ex_percent.toFixed(2)}<span>%</span></dd></div>
+          <div><dt>Current execution accuracy</dt><dd>{combined.combined_ex_percent.toFixed(2)}<span>%</span></dd></div>
+          <div><dt>Correct results</dt><dd>{combined.combined_matched}<span> / 500</span></dd></div>
+          <div><dt>One-hop table recall</dt><dd>90.42<span>%</span></dd></div>
         </dl>
-        <RetrievalChart />
         <section className="chapter execution" id="execution">
           <div className="chapter-heading">
-            <div><p className="eyebrow">02 / SQL execution</p><h2>From candidates to correct SQL</h2></div>
-            <p>Qwen4-Max received the full schema in both conditions. The second run also received frozen two-hop candidates.</p>
+            <div><p className="eyebrow">01 / Current full-stack run</p><h2>62.40% on the complete question set</h2></div>
+            <p>The primary Agent run matched 310 questions. Semantic fallback recovered two more from the 25 validation or execution failures.</p>
           </div>
           <div className="execution-panel">
-            <div><span>Schema only</span><strong>{baseline.ex_percent.toFixed(2)}%</strong><small>275 / 500 correct</small></div>
-            <div><span>Schema + two-hop candidates</span><strong>{twoHop.ex_percent.toFixed(2)}%</strong><small>281 / 500 correct</small></div>
-            <div><span>Observed difference</span><strong>+{(twoHop.ex_percent - baseline.ex_percent).toFixed(2)} pp</strong><small>One run per condition</small></div>
+            <div><span>Agent SQL with Semantic discovery</span><strong>{primary.ex_percent.toFixed(2)}%</strong><small>{primary.matched} / 500 matched</small></div>
+            <div><span>Combined with Semantic fallback</span><strong>{combined.combined_ex_percent.toFixed(2)}%</strong><small>{combined.combined_matched} / 500 matched</small></div>
+            <div><span>Fallback gain</span><strong>+{(combined.combined_ex_percent - primary.ex_percent).toFixed(2)} pp</strong><small>{combined.matched} additional exact row-set matches</small></div>
           </div>
-          <p className="execution-note">Execution accuracy compares SQL results with the reference query on the same database snapshot. <a href={repo + '#readme'}>See tokens, latency, and prediction files ↗</a></p>
+          <p className="execution-note">Fallback was attempted only after validation or execution failure. It produced 10 predictions for official replay, with two matching the reference. <a href={repo + '/tree/main/execution/evidence-enabled'}>Inspect sanitized outcomes ↗</a></p>
+          <p className="execution-note">The score combines model selection, evidence, Agent and Semantic behavior, and fallback. The direct retrieval study below isolates search metrics and does not establish the causal contribution of ontology quality.</p>
         </section>
+        <RetrievalChart />
       </main>
     </Layout>
   );

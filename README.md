@@ -1,33 +1,41 @@
-# BIRD Mini-Dev Qwen4-Max semantic retrieval comparison
+# BIRD Mini-Dev Semantic Validation
 
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-allo--okay%2Fbird--mini--dev--ontology--validation-blue.svg?style=for-the-badge&logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK%2FAIi%2BQuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06%2Fuv1saEDv4O3n3dV60RfP947Mm9%2FSQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH%2F%2FPB8mnKqScAhsD0kYP3j%2FYt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY%2F56ebRWeraTjMt%2F00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ%2BfXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB%2FimwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE%2BgO0SsWmPiXB%2Bjikdf6SizrT5qKasx5j8ABbHpFTx%2BvFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa%2BAx283gghmj%2Bvj7feE2KBBRMW3FzOpLOADl0Isb5587h%2FU4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5%2FXFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb%2FvA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU%2B3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26%2FHfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr%2FFGaKiG%2BT%2Bv%2BTQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r%2FcKaoqr%2B27%2FXcrS5UwSMbQAAAABJRU5ErkJggg%3D%3D)](https://deepwiki.com/allo-okay/bird-mini-dev-ontology-validation)
-[![Publish benchmark site](https://img.shields.io/github/actions/workflow/status/allo-okay/bird-mini-dev-ontology-validation/pages.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=GitHub%20Pages)](https://github.com/allo-okay/bird-mini-dev-ontology-validation/actions/workflows/pages.yml)
+[![Benchmark site](https://img.shields.io/badge/benchmark-site-24634c?style=for-the-badge)](https://allo-okay.github.io/bird-mini-dev-ontology-validation/)
 
-[![BIRD Mini-Dev · Ontology Retrieval Benchmark](media/readme-banner.jpg)](https://allo-okay.github.io/bird-mini-dev-ontology-validation/)
+This repository publishes three distinct BIRD Mini-Dev PostgreSQL measurements. The current full-stack result is the main execution result.
 
-[Explore the interactive benchmark site](https://allo-okay.github.io/bird-mini-dev-ontology-validation/).
+| Measurement | Result | What it measures |
+| --- | ---: | --- |
+| Agent + Semantic discovery, Qwen4-Max, evidence, Semantic fallback | **62.40% (312/500)** | Current full-stack run, scored by the pinned upstream PostgreSQL evaluator |
+| Agent + Semantic discovery, before fallback | 62.00% (310/500) | Primary Agent-generated SQL over all questions |
+| Direct Semantic retrieval | One hop raised table recall from 79.75% to 90.42% | Model-free table and column discovery across five graph settings |
 
-This repository publishes paired, full-set BIRD Mini-Dev PostgreSQL execution runs using Qwen4-Max:
+The primary run produced 310 matching results, 165 executable queries with different results, and 25 validation or execution failures. Semantic fallback was attempted only for those 25 failures. Ten fallback queries were accepted for official replay, two matched the reference, and eight returned different results. The combined score is 312 matching questions.
 
-| Condition | Execution accuracy (EX) | Accepted SQL | Input tokens | Output tokens | p50 latency | p95 latency |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Schema-only baseline | 55.00% (275/500) | 496/500 | 1,280,114 | 73,084 | 2.563 s | 4.756 s |
-| Two-hop Semantic hints | 56.20% (281/500) | 499/500 | 1,377,066 | 74,074 | 2.679 s | 4.637 s |
+The run used Qwen4-Max with thinking enabled, temperature 0, and an 8,192-token output limit. BIRD evidence was supplied where present in the released question set, for 365 questions. The evaluator held the 30-second timeout and used the BIRD Mini-Dev PostgreSQL EX implementation at revision `1c49a375e76c471e218564da3f4617513d33e371`.
 
-The observed paired-condition difference is +1.20 percentage points. This is one run per condition, not a statistical significance claim. The two-hop prompt adds frozen table and column retrieval hints from Freedo Semantic. Both conditions retain the complete BIRD PostgreSQL schema (including example values), use the same dataset revision and database snapshot, and are scored by the pinned upstream BIRD EX evaluator. No SQL repair or execution feedback was used during generation. Rejected or malformed SQL counts as incorrect.
+This score measures the combined model, evidence, Agent, Semantic discovery, and fallback configuration. It does not isolate the effect of ontology quality. The earlier qwen-plus path comparison and model-profile pilot are described in the [method](site/docs/method.md). The direct retrieval results remain a separate experiment because they did not use an Agent or a model.
 
-## Files
+## Published result package
 
-Each condition directory contains:
+- [`execution/evidence-enabled/summary.json`](execution/evidence-enabled/summary.json) contains sanitized run configuration and score totals.
+- [`execution/evidence-enabled/cases.json`](execution/evidence-enabled/cases.json) contains question IDs, difficulty, and outcome categories. It has no question text, SQL, rows, or credentials.
+- [`execution/evidence-enabled/official-ex-primary.txt`](execution/evidence-enabled/official-ex-primary.txt) and [`official-ex.txt`](execution/evidence-enabled/official-ex.txt) contain the official evaluator outputs for the primary and combined runs.
+- [`runner/verify_published_run.py`](runner/verify_published_run.py) verifies the case totals, fallback eligibility, and published scorer outputs.
 
-- `predict.json`: all 500 predictions in BIRD order.
-- `config.json`: model settings and input/retrieval fingerprints. It contains no API credential.
-- `metrics.json`: execution score, token totals, latency percentiles, and database/dataset fingerprints.
-- `eval_ex.txt`: output from the pinned upstream evaluator.
-- `README.md`: condition-specific method and result.
+Run the package checks with:
 
-The [standalone runner](runner/README.md) documents prompt reconstruction, generation, and score replay. It includes only validation harness code from this project, not source from the private Foundation, Semantic, Platform, or Agent repositories. The frozen [two-hop retrieval input](retrieval/two-hop.json) contains only the candidate table and column names that were passed to Qwen; it excludes gold-column annotations.
+```sh
+python runner/verify_published_run.py
+python -m unittest discover -s tests -p 'test_published_run.py'
+```
 
-The [retrieval report](retrieval/README.md) compares all five graph conditions and includes a replay command for table and column metrics on all 500 questions.
+The full-stack service implementation and generated SQL are outside this publication package. The standalone BIRD `runner/score.py` can score a locally supplied prediction file against a separately provisioned BIRD PostgreSQL snapshot.
 
-BIRD Mini-Dev source: [birdsql/bird_mini_dev](https://huggingface.co/datasets/birdsql/bird_mini_dev) (CC BY-SA 4.0). The predictions and scores are benchmark-derived outputs; consult the dataset's license and terms before redistribution or reuse.
+## Retrieval experiment
+
+The independent retrieval experiment ran without an Agent or an LLM. It reports table and column recall, precision, and complete coverage for baseline, graph-off, one-hop, two-hop, and shortest-path retrieval. See [`retrieval/README.md`](retrieval/README.md) for the measurements and replay instructions.
+
+## Dataset
+
+BIRD Mini-Dev source: [birdsql/bird_mini_dev](https://huggingface.co/datasets/birdsql/bird_mini_dev), licensed CC BY-SA 4.0. This repository keeps the pinned dataset revision and publishes sanitized results. Check the upstream dataset license before reuse.
